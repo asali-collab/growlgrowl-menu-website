@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Growl Growl — Your Hotpot, Your Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F05A28;
+    --orange-light: #FF7A45;
+    --orange-pale: #FFF0EA;
+    --gray-dark: #2A2A2A;
+    --gray-mid: #6B6B6B;
+    --gray-light: #F5F4F2;
+    --gray-border: #E8E6E2;
+    --white: #FFFDF9;
+    --cream: #FAF7F3;
+    --shadow-soft: 0 4px 24px rgba(0,0,0,0.07);
+    --shadow-card: 0 2px 12px rgba(0,0,0,0.06);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--gray-dark);
+    max-width: 430px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--orange);
+    position: relative;
+    overflow: hidden;
+    padding: 0 0 48px 0;
+    min-height: 130vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.06);
+  }
+
+  /* hero image collage */
+  .hero-images {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 58%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+    gap: 3px;
+    z-index: 0;
+  }
+  .hero-img-main {
+    grid-column: 1;
+    grid-row: 1;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-img-right {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hero-img-right img {
+    width: 100%;
+    flex: 1;
+    object-fit: cover;
+    min-height: 0;
+  }
+  .hero-img-single {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 62%;
+    background: linear-gradient(to bottom, rgba(240,90,40,0.15) 0%, rgba(240,90,40,0.85) 85%, var(--orange) 100%);
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+  }
+  .hero-logo {
+    display: block;
+    width: 140px;
+    margin-bottom: 10px;
+    filter: brightness(0) invert(1);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+    width: fit-content;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .hero-title {
+    font-family: 'Plus Jakarta Sans', 'Arial Rounded MT Bold', sans-serif;
+    font-size: 46px;
+    font-weight: 900;
+    font-style: normal;
+    color: #fff;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.5;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-welcome {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: rgba(255,255,255,0.95);
+    font-size: 13.5px;
+    line-height: 1.55;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-welcome strong { color: #fff; font-weight: 600; }
+
+  .step-dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-dot {
+    width: 28px; height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.3);
+  }
+  .step-dot.active { background: #fff; width: 44px; }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section {
+    padding: 32px 20px 0;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-number {
+    width: 28px; height: 28px;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 50%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--gray-dark);
+    line-height: 1.15;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-desc {
+    font-size: 14px;
+    color: var(--gray-mid);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--gray-border);
+    margin: 32px 20px 0;
+  }
+
+  /* ─── INGREDIENT GRID ─── */
+  .ingredient-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .ingredient-card {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 16px 14px;
+    border: 1.5px solid var(--gray-border);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .ingredient-card:active { transform: scale(0.97); }
+
+  .ingredient-card .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .ingredient-card .name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin-bottom: 3px;
+  }
+
+  .ingredient-card .desc {
+    font-size: 12px;
+    color: var(--gray-mid);
+    line-height: 1.45;
+  }
+
+  .weight-note {
+    background: var(--orange-pale);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 500;
+    border: 1px solid rgba(240,90,40,0.15);
+  }
+
+  /* ─── BROTH CARDS ─── */
+  .broth-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .broth-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    border: 1.5px solid var(--gray-border);
+  }
+  .broth-photo {
+    width: 100%;
+    height: 86px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+    display: block;
+  }
+  .broth-photo-placeholder {
+    width: 100%;
+    height: 86px;
+    background: #fff;
+    border: 1px dashed var(--gray-border);
+    border-radius: 12px;
+  }
+
+  .broth-icon {
+    flex-shrink: 0;
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .broth-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin-bottom: 2px;
+  }
+
+  .broth-desc {
+    font-size: 12.5px;
+    color: var(--gray-mid);
+    line-height: 1.4;
+  }
+
+  .broth-tag {
+    margin-left: 0;
+    flex-shrink: 0;
+    width: fit-content;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 4px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .tag-mild { background: #E8F5E9; color: #388E3C; }
+  .tag-medium { background: #FFF8E1; color: #F57C00; }
+  .tag-spicy { background: #FFEBEE; color: #D32F2F; }
+  .tag-popular { background: #EDE7F6; color: #5E35B1; }
+
+  .beginner-tip {
+    background: linear-gradient(135deg, #fff8f5 0%, #fff3ee 100%);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border-left: 3px solid var(--orange);
+    font-size: 13px;
+    color: var(--gray-dark);
+    line-height: 1.55;
+  }
+
+  .beginner-tip strong { color: var(--orange); }
+
+  /* ─── DRINKS ─── */
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .drink-card {
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    border: 1.5px solid var(--gray-border);
+    text-align: center;
+  }
+
+  .drink-emoji { font-size: 26px; margin-bottom: 6px; display: block; }
+
+  .drink-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+
+  .drink-price {
+    font-size: 11.5px;
+    color: var(--gray-mid);
+  }
+
+  /* ─── SAUCE BAR ─── */
+  .sauce-section-bg {
+    background: var(--cream);
+    margin: 0 -4px;
+    padding: 24px 20px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--gray-border);
+    margin: 0 20px;
+  }
+
+  .sauce-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sauce-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray-dark);
+    padding: 8px 10px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--gray-border);
+  }
+
+  .sauce-item .si { font-size: 16px; }
+
+  /* ─── FREE ITEMS ─── */
+  .free-banner {
+    background: var(--orange);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .free-banner .fb-icon { font-size: 26px; flex-shrink: 0; }
+  .free-banner .fb-text { font-size: 13px; line-height: 1.45; }
+  .free-banner strong { font-weight: 600; display: block; font-size: 14px; }
+
+  /* ─── CLOSING ─── */
+  .closing {
+    margin: 32px 20px 0;
+    text-align: center;
+    padding: 36px 24px;
+    background: var(--gray-dark);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing::before {
+    content: 'Growl Growl';
+    position: absolute;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .closing-emoji { font-size: 36px; margin-bottom: 14px; }
+
+  .closing-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .closing-msg {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .closing-footer {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── STICKY BUTTON ─── */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    padding: 12px 20px 24px;
+    background: linear-gradient(to top, var(--white) 70%, transparent);
+    z-index: 100;
+  }
+
+  .sticky-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 24px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(240,90,40,0.38);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .sticky-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 14px rgba(240,90,40,0.3);
+  }
+
+  /* ─── PROGRESS STEPS ─── */
+  .steps-nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 20px 20px 0;
+    margin-bottom: 4px;
+  }
+
+  .steps-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .steps-nav-circle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gray-mid);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .steps-nav-item.active .steps-nav-circle {
+    background: var(--orange);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(240,90,40,0.35);
+  }
+
+  .steps-nav-label {
+    font-size: 9.5px;
+    font-weight: 500;
+    color: var(--gray-mid);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .steps-nav-item.active .steps-nav-label { color: var(--orange); font-weight: 600; }
+
+  .steps-nav-line {
+    width: 20px; height: 1.5px;
+    background: var(--gray-border);
+    margin-bottom: 14px;
+  }
+
+  /* ─── IMAGE PLACEHOLDER ─── */
+  .img-placeholder {
+    background: linear-gradient(135deg, #f0ede8 0%, #e8e4dc 100%);
+    border-radius: var(--radius-sm);
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-mid);
+    font-size: 12px;
+    gap: 6px;
+    margin-bottom: 16px;
+    border: 1.5px dashed var(--gray-border);
+  }
+
+  .img-placeholder span { font-size: 28px; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* ─── Minimal hero update: storefront photo + playful title animation ─── */
+  .hero {
+    background: var(--orange);
+    padding: 0 0 40px 0;
+    min-height: auto;
+    display: block;
+  }
+
+  .hero::before,
+  .hero::after,
+  .hero-overlay,
+  .hero-logo,
+  .hero-badge,
+  .step-dots {
+    display: none !important;
+  }
+
+  .hero-images {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    height: auto;
+    display: block;
+    z-index: 0;
+    gap: 0;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    background: #111;
+  }
+
+  .hero-img-single {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 26px 24px 0;
+  }
+
+  .hero-title {
+    font-family: 'Fredoka', 'Baloo 2', 'Arial Rounded MT Bold', 'Plus Jakarta Sans', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    font-style: normal;
+    color: #fff;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+  }
+
+  .hero-title span {
+    display: block;
+    transform-origin: left center;
+    animation: heroTitlePop 720ms cubic-bezier(.16, 1.35, .42, 1) both;
+  }
+
+  .hero-title span:nth-child(2) { animation-delay: 90ms; }
+  .hero-title span:nth-child(3) { animation-delay: 180ms; }
+
+  @keyframes heroTitlePop {
+    0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+    62% { opacity: 1; transform: translateY(-2px) scale(1.035); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+
+  /* ─── Final polish: smooth photo-to-title fade + iPhone-style card feel ─── */
+  .hero-images::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 120px;
+    background: linear-gradient(
+      to bottom,
+      rgba(240, 90, 40, 0) 0%,
+      rgba(240, 90, 40, 0.62) 62%,
+      var(--orange) 100%
+    );
+    pointer-events: none;
+  }
+
+  .ingredient-card,
+  .broth-card,
+  .drink-card,
+  .sauce-item,
+  .free-banner {
+    transition: transform 180ms cubic-bezier(.2, .8, .2, 1),
+                box-shadow 180ms ease,
+                border-color 180ms ease,
+                background-color 180ms ease;
+    will-change: transform;
+    touch-action: manipulation;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ingredient-card:hover,
+    .broth-card:hover,
+    .drink-card:hover,
+    .sauce-item:hover,
+    .free-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      border-color: rgba(240,90,40,0.22);
+    }
+  }
+
+  .ingredient-card:active,
+  .broth-card:active,
+  .drink-card:active,
+  .sauce-item:active,
+  .free-banner:active {
+    transform: scale(0.975);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  }
+
+  .closing .closing-msg {
+    margin-bottom: 0;
+  }
+
+
+
+  /* ─── Requested final adjustments ─── */
+  .hero-images { overflow: hidden; background: var(--orange); }
+  .hero-img-single { transform: translate(-4px, -11px) scale(1.1); transform-origin: center top; margin-bottom: -20px; clip-path: none; }
+  .hero-images::after {
+    height: 190px;
+    bottom: -2px;
+    background: linear-gradient(
+      to bottom,
+      rgba(240,90,40,0) 0%,
+      rgba(240,90,40,0.10) 34%,
+      rgba(240,90,40,0.42) 70%,
+      var(--orange) 100%
+    );
+  }
+  .hero-content { padding-top: 16px; }
+  .hero-title .hero-line-one { white-space: nowrap; font-size: 0.82em; }
+  .hero-title span:not(.hero-line-one) { margin-top: 9px; }
+  .hero-welcome { font-size: 16px; line-height: 1.45; font-weight: 600; }
+  .ingredient-gallery {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    grid-template-rows: 92px 92px;
+    gap: 7px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--cream);
+    border: 1.5px solid var(--gray-border);
+  }
+  .ingredient-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ingredient-gallery .gallery-main { grid-row: 1 / span 2; }
+  .ingredient-card .icon { display: none; }
+  .ingredient-card .name { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .name-emoji { font-size: 18px; line-height: 1; }
+  .weight-note { justify-content: center; }
+  .broth-card { min-height: 248px; }
+  .broth-photo-wrap {
+    width: 100%;
+    height: 112px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .broth-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: #fff;
+    border-radius: 0;
+  }
+  .broth-photo-zoom { transform: scale(1.3); }
+  .broth-copy { flex: 1; }
+  .broth-tag-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px; min-height: 22px; align-items: flex-end; }
+  .tag-veggie { background: #E8F5E9; color: #2E7D32; }
+  .tag-mild { background: #EDE7F6; color: #5E35B1; }
+  .tag-popular { background: #FFF8E1; color: #F57C00; }
+  .tag-spicy { background: #FFEBEE; color: #D32F2F; }
+  .beginner-tip { display: none !important; }
+  .drinks-grid-slim { grid-template-columns: 1fr; gap: 8px; }
+  .drinks-grid-slim .drink-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 12px;
+  }
+  .drink-emoji { display: none !important; }
+  .drinks-grid-slim .drink-name { font-size: 13.5px; margin-bottom: 0; }
+  .drinks-grid-slim .drink-price { font-size: 12.5px; font-weight: 700; color: var(--orange); }
+  .drink-showcase { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); margin-top: 14px; border: 1.5px solid var(--gray-border); }
+
+  /* ─── Latest requested refinements ─── */
+  .broth-photo-sichuan-offset {
+    transform: scale(1.3) translateY(8px);
+    transform-origin: center center;
+  }
+
+  .broth-photo-sesame-offset {
+    transform: scale(1.1) translateY(8px);
+    transform-origin: center center;
+  }
+
+  .broth-photo-sukiyaki-adjust {
+    transform: scale(1.1) translateX(-6px);
+    transform-origin: center center;
+  }
+
+  .drink-showcase {
+    height: 165px;
+    object-fit: cover;
+    object-position: center 60%;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <!-- Photo collage top area -->
+  <div class="hero-images">
+    <img class="hero-img-single" src="hero-dining.jpeg" alt="Growl Growl storefront">
+  </div>
+
+  <!-- Text content over images -->
+  <div class="hero-content">
+    <h1 class="hero-title"><span class="hero-line-one">How to Enjoy</span><span>Growl Growl</span></h1>
+    <p class="hero-sub">Build your own hotpot in 4 simple steps.</p>
+    <div class="hero-welcome">
+      <strong>First time here?</strong> No worries<br>follow the steps below
+    </div>
+  </div>
+</div>
+
+<!-- STEP NAV -->
+<div class="steps-nav reveal">
+  <div class="steps-nav-item active" onclick="scrollToStep('step1')">
+    <div class="steps-nav-circle">1</div>
+    <div class="steps-nav-label">Ingredients</div>
+  </div>
+  <div class="steps-nav-line"></div>
+  <div class="steps-nav-item" onclick="scrollToStep('step2')">
+    <div class="steps-nav-circle">2</div>
+    <div class="steps-nav-label">Broth</div>
+  </div>
+  <div class="steps-nav-line"></div>
+  <div class="steps-nav-item" onclick="scrollToStep('step3')">
+    <div class="steps-nav-circle">3</div>
+    <div class="steps-nav-label">Drinks</div>
+  </div>
+  <div class="steps-nav-line"></div>
+  <div class="steps-nav-item" onclick="scrollToStep('step4')">
+    <div class="steps-nav-circle">4</div>
+    <div class="steps-nav-label">Sauce</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STEP 1 -->
+<div class="section reveal" id="step1">
+  <div class="step-label">
+    <div class="step-number">1</div>
+    <span class="step-tag">First Up</span>
+  </div>
+  <h2 class="section-title">Pick Your Ingredients</h2>
+  <p class="section-desc">Grab a bowl and head to the ingredient station.<br>Pick whatever you like.</p>
+
+  <div class="ingredient-gallery" id="step1-target" aria-label="Growl Growl ingredient station gallery">
+    <img class="gallery-main" src="ingredient-main.jpeg" alt="Customer picking ingredients">
+    <img src="ingredient-meat.jpeg" alt="Meat selection">
+    <img src="ingredient-veggies.jpeg" alt="Vegetable selection">
+    <img src="ingredient-tofu-mushroom.jpeg" alt="Tofu and mushroom selection">
+    <img src="ingredient-staples.jpeg" alt="Noodles and staples selection">
+  </div>
+
+  <div class="ingredient-grid">
+    <div class="ingredient-card">
+      <div class="name">Meat <span class="name-emoji">🥩</span></div>
+      <div class="desc">Thinly sliced beef, pork belly, lamb rolls, chicken, and steak</div>
+    </div>
+    <div class="ingredient-card">
+      <div class="name">Seafood <span class="name-emoji">🦐</span></div>
+      <div class="desc">Shrimp, squid, octopus, crab sticks, clams & more</div>
+    </div>
+    <div class="ingredient-card">
+      <div class="name">Veggies <span class="name-emoji">🥬</span></div>
+      <div class="desc">Leafy greens, corn, cabbage, lotus root, carrot & more</div>
+    </div>
+    <div class="ingredient-card">
+      <div class="name">Tofu & Mushrooms <span class="name-emoji">🍄</span></div>
+      <div class="desc">Tofu, tofu skin, enoki mushrooms &amp; more</div>
+    </div>
+    <div class="ingredient-card" style="grid-column: span 2;">
+      <div class="name">Noodles & Staples <span class="name-emoji">🍜</span></div>
+      <div class="desc">Glass noodles, ramen, udon, rice noodles, rice cakes</div>
+    </div>
+  </div>
+
+  <div class="weight-note"><span><strong>Priced by weight.</strong> $17.99 / lb</span></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STEP 2 -->
+<div class="section reveal" id="step2">
+  <div class="step-label">
+    <div class="step-number">2</div>
+    <span class="step-tag">Then</span>
+  </div>
+  <h2 class="section-title">Check Out &amp;<br>Choose Your Broth</h2>
+  <p class="section-desc">After checkout, pick the broth that'll cook your bowl.</p>
+
+  <div class="broth-list" id="step2-target">
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo broth-photo-zoom broth-photo-sichuan-offset" src="broth-sichuan.jpeg" alt="Sichuan Spicy Broth"></div>
+      <div class="broth-copy">
+        <div class="broth-name">Sichuan Spicy Broth</div>
+        <div class="broth-desc">Classic spicy flavor. Spice level is customizable.</div>
+      </div>
+      <div class="broth-tag-row"><span class="broth-tag tag-spicy">🌶 Spicy</span><span class="broth-tag tag-popular">⭐ Popular</span></div>
+    </div>
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo" src="broth-tomato.jpeg" alt="Japanese Tomato Broth"></div>
+      <div class="broth-copy">
+        <div class="broth-name">Japanese Tomato Broth</div>
+        <div class="broth-desc">Sweet and tangy with rich layers of flavor.</div>
+      </div>
+      <div class="broth-tag-row"><span class="broth-tag tag-veggie">🌿 Veggie</span></div>
+    </div>
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo broth-photo-sukiyaki-adjust" src="broth-sukiyaki.jpeg" alt="Japanese Sukiyaki Broth"></div>
+      <div class="broth-copy">
+        <div class="broth-name">Japanese Sukiyaki Broth</div>
+        <div class="broth-desc">Sweet and savory Japanese soy-based broth.</div>
+      </div>
+      <div class="broth-tag-row"><span class="broth-tag tag-veggie">🌿 Veggie</span><span class="broth-tag tag-popular">⭐ Popular</span></div>
+    </div>
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo" src="broth-bone.jpeg" alt="Classic Bone Broth"></div>
+      <div class="broth-copy">
+        <div class="broth-name">Classic Bone Broth</div>
+        <div class="broth-desc">Light, clean, and savory. Pairs with everything.</div>
+      </div>
+      <div class="broth-tag-row"><span class="broth-tag tag-mild">🫧 Mild</span></div>
+    </div>
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo" src="broth-curry.jpeg" alt="Thai Coconut Curry Broth"></div>
+      <div class="broth-copy">
+        <div class="broth-name">Thai Coconut Curry Broth</div>
+        <div class="broth-desc">Creamy coconut, aromatic lemongrass, and warm curry notes.</div>
+      </div>
+      <div class="broth-tag-row"><span class="broth-tag tag-spicy">🌶 Spicy</span><span class="broth-tag tag-popular">⭐ Popular</span></div>
+    </div>
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo broth-photo-zoom" src="broth-tomyum.jpg" alt="Thai Tom Yum Broth"></div>
+      <div class="broth-copy">
+        <div class="broth-name">Thai Tom Yum Broth</div>
+        <div class="broth-desc">Fresh spicy-sour flavor. Great with seafood.</div>
+      </div>
+      <div class="broth-tag-row"><span class="broth-tag tag-spicy">🌶 Spicy</span></div>
+    </div>
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo broth-photo-sesame-offset" src="broth-sesame-dry.jpeg" alt="Sesame Dry Mix"></div>
+      <div class="broth-copy">
+        <div class="broth-name">Sesame Dry Mix</div>
+        <div class="broth-desc">No soup. Rich, bold sauce aroma.</div>
+      </div>
+      <div class="broth-tag-row"><span class="broth-tag tag-spicy">🌶 Spicy</span></div>
+    </div>
+    <div class="broth-card">
+      <div class="broth-photo-wrap"><img class="broth-photo" src="white-rice.webp" alt="White Rice"></div>
+      <div class="broth-copy">
+        <div class="broth-name">White Rice</div>
+        <div class="broth-desc">$1<br>Free refills</div>
+      </div>
+      <div class="broth-tag-row"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="divider"></div>
+
+<!-- STEP 3 -->
+<div class="section reveal" id="step3">
+  <div class="step-label">
+    <div class="step-number">3</div>
+    <span class="step-tag">Optional but worth it</span>
+  </div>
+  <h2 class="section-title">Grab a Drink</h2>
+  <p class="section-desc">Refreshing handcrafted drinks, perfect with hotpot.</p>
+
+  <div class="drinks-grid drinks-grid-slim" id="step3-target">
+    <div class="drink-card"><div class="drink-name">Iced Lemon Black Tea</div><div class="drink-price">$3.75</div></div>
+    <div class="drink-card"><div class="drink-name">Iced Lime Hibiscus Tea</div><div class="drink-price">$3.75</div></div>
+    <div class="drink-card"><div class="drink-name">Iced London Fog</div><div class="drink-price">$5.75</div></div>
+    <div class="drink-card"><div class="drink-name">Lychee Lemon Sparkling</div><div class="drink-price">$5.25</div></div>
+    <div class="drink-card"><div class="drink-name">Mango Lemon Sparkling</div><div class="drink-price">$5.25</div></div>
+    <div class="drink-card"><div class="drink-name">Peach Lemon Sparkling</div><div class="drink-price">$5.25</div></div>
+    <div class="drink-card"><div class="drink-name">Passion Fruit Sparkling</div><div class="drink-price">$5.75</div></div>
+    <div class="drink-card"><div class="drink-name">Guava Matcha Sparkling</div><div class="drink-price">$6.25</div></div>
+    <div class="drink-card"><div class="drink-name">Iced Vanilla Oat Matcha</div><div class="drink-price">$6.25</div></div>
+  </div>
+  <img class="drink-showcase" src="drinks-collection.jpeg" alt="Growl Growl drink collection">
+
+</div>
+
+<div class="divider"></div>
+
+<!-- STEP 4 -->
+<div class="section reveal" id="step4">
+  <div class="step-label">
+    <div class="step-number">4</div>
+    <span class="step-tag">The best part</span>
+  </div>
+  <h2 class="section-title">Wait, Sauce Up &amp; Dig In</h2>
+  <p class="section-desc">Your hotpot takes a few minutes to cook.<br>Head to the sauce bar and mix your own sauce.</p>
+
+  <div style="margin-bottom: 20px;">
+    <div class="sauce-section-bg" id="step4-target">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;color:var(--gray-dark);margin-bottom:2px;">DIY Sauce Bar</div>
+      <div style="display:inline-block;background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:12px;">All Sauces are FREE</div>
+      <div class="sauce-grid">
+        <div class="sauce-item"><span class="si">🟤</span> Sesame Paste</div>
+        <div class="sauce-item"><span class="si">🌶️</span> Chili Oil</div>
+        <div class="sauce-item"><span class="si">🧄</span> Minced Garlic</div>
+        <div class="sauce-item"><span class="si">🌿</span> Fresh Scallion</div>
+        <div class="sauce-item"><span class="si">🫚</span> Sesame Oil</div>
+        <div class="sauce-item"><span class="si">🟫</span> Soy Sauce</div>
+        <div class="sauce-item"><span class="si">🥜</span> Peanut Paste</div>
+        <div class="sauce-item"><span class="si">🌱</span> Cilantro</div>
+        <div class="sauce-item"><span class="si">🌶</span> Thai Chili</div>
+        <div class="sauce-item"><span class="si">🧂</span> Salt & Sugar</div>
+      </div>
+      <div style="font-size:12px;color:#6B6B6B;margin-top:8px;">The broth is already seasoned , you can enjoy it without any sauce.</div>
+    </div>
+  </div>
+
+  <div class="free-banner">
+    <div class="fb-icon">🥣</div>
+    <div class="fb-text">
+      <strong>Free DIY Jelly Dessert</strong>
+      Build your own sweet dessert while you wait.
+    </div>
+  </div>
+  <div class="free-banner" style="background: var(--gray-dark);">
+    <div class="fb-icon">🍦</div>
+    <div class="fb-text">
+      <strong>Free Soft Serve Ice Cream</strong>
+      Matcha & Vanilla or random flavor.
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing reveal">
+  <h2 class="closing-title">You're all set.<br>Now let's enjoy.</h2>
+  <p class="closing-msg">Questions? Ask our team anytime.<br>
+We're here to help. 🧡</p>
+</div>
+
+<!-- EXTRA SPACE -->
+<div style="height: 16px;"></div>
+
+<!-- STICKY CTA -->
+<div class="sticky-bar">
+  <a class="sticky-btn" href="#" onclick="advanceStep(event)">
+    🥢 Go to Step 1: Ingredients
+  </a>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Step navigation + sticky CTA sync
+  const stepIds = ['step1', 'step2', 'step3', 'step4'];
+  const scrollTargetIds = ['step1-target', 'step2-target', 'step3-target', 'step4-target'];
+  const navItems = document.querySelectorAll('.steps-nav-item');
+  const stickyBtn = document.querySelector('.sticky-btn');
+  const ctaLabels = [
+    '🥢 Start with Step 1',
+    '🍲 Go to Step 2',
+    '🧋 Go to Step 3',
+    '🥣 Go to Step 4',
+    '↑ Back to Top'
+  ];
+  let currentStepIndex = -1;
+
+  function getTargetId(idOrIndex) {
+    if (typeof idOrIndex === 'number') return scrollTargetIds[idOrIndex];
+    const idx = stepIds.indexOf(idOrIndex);
+    return idx >= 0 ? scrollTargetIds[idx] : idOrIndex;
+  }
+
+  function getScrollYForStep(idOrIndex) {
+    const targetId = getTargetId(idOrIndex);
+    const el = document.getElementById(targetId);
+    if (!el) return 0;
+    const headerOffset = 10;
+    return Math.max(0, window.scrollY + el.getBoundingClientRect().top - headerOffset);
+  }
+
+  function setActiveStep(index) {
+    currentStepIndex = index;
+    navItems.forEach((item, i) => item.classList.toggle('active', i === index));
+    updateStickyButton();
+  }
+
+  function updateStickyButton() {
+    if (!stickyBtn) return;
+    let targetIndex = currentStepIndex < 0 ? 0 : currentStepIndex + 1;
+    if (targetIndex >= stepIds.length) {
+      stickyBtn.textContent = ctaLabels[4];
+      stickyBtn.setAttribute('aria-label', 'Back to top');
+    } else {
+      stickyBtn.textContent = ctaLabels[targetIndex];
+      stickyBtn.setAttribute('aria-label', ctaLabels[targetIndex].replace(/[🥢🍲🧋🥣]/g, '').trim());
+    }
+  }
+
+  function updateActiveStepFromScroll() {
+    // Match active status to the exact content blocks users requested:
+    // Step 1 = ingredient gallery, Step 2 = broth cards, Step 3 = drink menu, Step 4 = sauce bar.
+    const triggerY = 130;
+    let activeIndex = -1;
+
+    scrollTargetIds.forEach((id, index) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerY) activeIndex = index;
+    });
+
+    if (activeIndex !== currentStepIndex) setActiveStep(activeIndex);
+  }
+
+  function scrollToStep(id) {
+    const index = stepIds.indexOf(id);
+    if (index !== -1) setActiveStep(index);
+    window.scrollTo({ top: getScrollYForStep(id), behavior: 'smooth' });
+  }
+
+  function advanceStep(event) {
+    if (event) event.preventDefault();
+
+    let targetIndex = currentStepIndex < 0 ? 0 : currentStepIndex + 1;
+
+    if (targetIndex >= stepIds.length) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setActiveStep(-1);
+      return;
+    }
+
+    setActiveStep(targetIndex);
+    window.scrollTo({ top: getScrollYForStep(targetIndex), behavior: 'smooth' });
+
+    if (stickyBtn) {
+      stickyBtn.style.transform = 'scale(0.95)';
+      setTimeout(() => stickyBtn.style.transform = '', 180);
+    }
+  }
+
+  let scrollTimer;
+  window.addEventListener('scroll', () => {
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(updateActiveStepFromScroll, 35);
+  }, { passive: true });
+
+  window.addEventListener('load', () => {
+    updateActiveStepFromScroll();
+    updateStickyButton();
+  });
+</script>
+</body>
+</html>
